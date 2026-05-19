@@ -51,23 +51,28 @@ def birthdays(args, book: AddressBook):
 
 @input_error
 def change_contact(args, book: AddressBook):
-    # За ТЗ: change [ім'я] [старий телефон] [новий телефон]
     name, old_phone, new_phone = args
     record = book.find(name)
     if record:
-        # Викликаємо метод класу Record, який ти вже написала!
         record.edit_phone(old_phone, new_phone)
         return "Contact updated."
     raise KeyError
 
 @input_error
 def show_phone(args, book: AddressBook):
-    # За ТЗ: phone [ім'я]
     name = args[0]
     record = book.find(name)
     if record:
         if record.phones:
-            # Збираємо всі телефони контакту в один рядок
             return f"{name}'s phones: {'; '.join(p.value for p in record.phones)}"
         return f"{name} has no phone numbers saved."
     raise KeyError
+
+@input_error
+def show_all_contacts(book: AddressBook):
+    if not book.data:
+        return "Address book is empty."
+    
+    # Збираємо всі записи в один текст через перенос рядка
+    result = [str(record) for record in book.data.values()]
+    return "\n".join(result)

@@ -7,7 +7,8 @@ from handlers import (
     show_phone,     
     add_birthday, 
     show_birthday, 
-    birthdays
+    birthdays,
+    show_all_contacts   
 )
 
 # --- Функції серіалізації даних ---
@@ -70,11 +71,7 @@ def main():
                 print(birthdays(args, book))
                 
             case "all":
-                if not book.data:
-                    print("Address book is empty.")
-                else:
-                    for record in book.data.values():
-                        print(record)
+                print(show_all_contacts(book))
                         
             case _:
                 print("Invalid command.")
