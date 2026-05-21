@@ -50,6 +50,7 @@ class Record:
             res += f", birthday: {self.birthday}"
         return res
 
+
 class AddressBook(UserDict):
     def add_record(self, record):
         self.data[record.name.value] = record

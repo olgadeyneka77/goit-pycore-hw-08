@@ -47,7 +47,8 @@ A professional console-based assistant bot designed to manage your contacts effi
 2. Open your terminal (or PowerShell/Command Prompt on Windows).
 3. Navigate to the project directory:   
    ```bash
-   cd goit-pycore-hw-08
+    cd goit-pycore-hw-08
+
 
 Run the application:
 

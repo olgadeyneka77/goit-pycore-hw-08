@@ -76,6 +76,7 @@ def main():
             case _:
                 print("Invalid command.")
 
+
 if __name__ == "__main__":
     main()
     

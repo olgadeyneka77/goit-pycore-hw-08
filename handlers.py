@@ -27,6 +27,7 @@ def add_contact(args, book: AddressBook):
     record.add_phone(phone)
     return message
 
+
 @input_error
 def add_birthday(args, book: AddressBook):
     name, birthday = args
